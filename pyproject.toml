@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "hybrid-search-engine"
+version = "1.0.0"
+description = "Hybrid vector + keyword search engine with Weaviate and LangChain"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "weaviate-client>=4.5.0",
+    "langchain>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "langchain-community>=0.2.0",
+    "langchain-huggingface>=0.0.3",
+    "sentence-transformers>=3.0.0",
+    "rank-bm25>=0.2.2",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "pypdf>=4.0.0",
+    "docx2txt>=0.8",
+    "numpy>=1.24.0",
+]
