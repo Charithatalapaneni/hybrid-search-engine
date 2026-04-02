@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Search Engine</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <h1>Hybrid Search</h1>
+            </div>
+
+            <div class="section">
+                <h3>Search Mode</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="hybrid">Hybrid</button>
+                    <button class="mode-btn" data-mode="semantic">Semantic</button>
+                    <button class="mode-btn" data-mode="keyword">Keyword</button>
+                </div>
+            </div>
+
+            <div class="section" id="alpha-section">
+                <h3>Alpha <span id="alpha-value">0.50</span></h3>
+                <input type="range" id="alpha-slider" min="0" max="1" step="0.05" value="0.5">
+                <div class="alpha-labels">
+                    <span>Keyword</span>
+                    <span>Semantic</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Upload Document</h3>
+                <div class="upload-zone" id="upload-zone">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+                    </svg>
+                    <p>Drop files here or click</p>
+                    <span>PDF, TXT, DOCX, Markdown</span>
+                </div>
+                <input type="file" id="file-input" hidden accept=".pdf,.txt,.md,.docx">
+            </div>
+
+            <div class="section">
+                <h3>Index Info</h3>
+                <div id="index-info" class="info-box">Loading...</div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search your documents..." autofocus>
+                <button id="search-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="results-info" class="results-info" style="display:none"></div>
+
+            <div id="results" class="results">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <h2>Search your knowledge base</h2>
+                    <p>Upload documents and search using hybrid vector + keyword matching</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
